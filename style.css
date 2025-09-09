@@ -259,26 +259,74 @@ h2 {
 }
 
 /* ===========================
-   Alto contraste
+   Alto contraste global
 =========================== */
-.alto-contraste {
-    background-color: var(--alto-contraste-fundo);
-    color: var(--alto-contraste-texto);
+body.alto-contraste {
+    background-color: var(--alto-contraste-fundo) !important;
+    color: var(--alto-contraste-texto) !important;
+    background-image: none !important; /* remove gradientes ou padrões */
 }
 
-.alto-contraste a {
-    color: var(--alto-contraste-texto);
+/* força todo o conteúdo a herdar cores corretas */
+body.alto-contraste * {
+    background-color: transparent !important;
+    color: var(--alto-contraste-texto) !important;
+    border-color: var(--alto-contraste-texto) !important;
+    box-shadow: none !important;
 }
 
-.alto-contraste .btn-cta,
-.alto-contraste .formulario button {
-    background-color: var(--alto-contraste-texto);
-    color: var(--alto-contraste-fundo);
+/* Links */
+body.alto-contraste a {
+    color: var(--alto-contraste-texto) !important;
+    text-decoration: underline !important;
+}
+body.alto-contraste a:hover,
+body.alto-contraste a:focus {
+    background-color: var(--alto-contraste-texto) !important;
+    color: var(--alto-contraste-fundo) !important;
 }
 
-.alto-contraste .formulario input,
-.alto-contraste .formulario textarea {
-    background-color: #000;
-    color: var(--alto-contraste-texto);
-    border-color: var(--alto-contraste-texto);
+/* Botões */
+body.alto-contraste button,
+body.alto-contraste .btn-cta,
+body.alto-contraste .formulario button {
+    background-color: transparent !important;
+    color: var(--alto-contraste-texto) !important;
+    border: 2px solid var(--alto-contraste-texto) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+body.alto-contraste button:hover,
+body.alto-contraste .btn-cta:hover,
+body.alto-contraste .formulario button:hover {
+    background-color: var(--alto-contraste-texto) !important;
+    color: var(--alto-contraste-fundo) !important;
+}
+
+/* Inputs e textarea */
+body.alto-contraste input,
+body.alto-contraste textarea,
+body.alto-contraste select {
+    background-color: var(--alto-contraste-fundo) !important;
+    color: var(--alto-contraste-texto) !important;
+    border: 1px solid var(--alto-contraste-texto) !important;
+}
+body.alto-contraste input:focus,
+body.alto-contraste textarea:focus,
+body.alto-contraste select:focus {
+    outline: 3px solid var(--alto-contraste-texto) !important;
+    outline-offset: 2px;
+}
+
+/* Títulos */
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste h4,
+body.alto-contraste h5,
+body.alto-contraste h6 {
+    color: var(--alto-contraste-texto) !important;
+    text-shadow: none !important;
+}
+body.alto-contraste img {
+    filter: grayscale(100%) brightness(0.6) !important;
 }
